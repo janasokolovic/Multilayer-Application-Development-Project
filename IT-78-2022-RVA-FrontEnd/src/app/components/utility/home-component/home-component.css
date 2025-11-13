@@ -1,0 +1,137 @@
+:host { 
+  display:block; 
+  font-family: "Inter", "Segoe UI", Arial, sans-serif; 
+}
+
+
+.home-root {
+  display: flex;
+  justify-content: center;
+  padding: 36px 20px;
+
+}
+
+
+.home-card {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 28px;
+  background: #b0c8e0;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 12px 40px rgba(20,40,80,0.06);
+  border: 3px solid #697a9f;
+  width: 100%;
+  max-width: 1100px;
+  align-items: start;
+}
+
+
+.left h1 {
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #123244;
+}
+
+.left p {
+  margin: 0 0 20px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #2e3b4e;
+  font-weight: bold;
+}
+
+
+.right-top {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.small-card {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+   background: #ebf2f3; 
+  border: 1px solid #bcd4f0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  width: 100px;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.small-card:hover,
+.small-card:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  outline: none;
+}
+
+.icon-small {
+  font-size: 24px;
+  color: #0d5f8e;
+  background: rgba(15,100,150,0.08);
+  padding: 6px;
+  border-radius: 8px;
+}
+
+
+.right-bottom {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+
+.card {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding: 14px;
+  border-radius: 12px;
+   background: #ebf2f3; 
+  box-shadow: 0 6px 18px rgba(25,60,90,0.04);
+  border: 1px solid #bcd4f0;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease;
+  text-decoration: none;
+  color: inherit;
+  align-items:flex-start;
+  min-width: 110px;
+  flex: 1;
+}
+
+.card:hover,
+.card:focus {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(16,56,100,0.12);
+  outline: none;
+}
+
+.icon-large {
+  font-size: 36px;
+  color: #0d5f8e;
+  background: rgba(15,100,150,0.08);
+  padding: 8px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-weight: 700;
+  color: #123847;
+  font-size: 15px;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: #4c5b78;
+}

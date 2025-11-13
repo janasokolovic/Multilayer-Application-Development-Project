@@ -1,0 +1,78 @@
+<div class="container">
+  <h3 mat-dialog-title *ngIf="flag == 1">Adding  rociste</h3>
+  <h3 mat-dialog-title *ngIf="flag == 2">Updating  rociste: {{ data.id }}</h3>
+  <h3 mat-dialog-title *ngIf="flag == 3">Deleting rociste: {{ data.id }}</h3>
+
+  <form class="mat-dialog-content" #formControl="ngForm">
+    <div class="form">
+      <mat-form-field>
+        <input
+          matInput
+          [matDatepicker]="creationDate"
+          placeholder="Datum Rocista"
+          name="datumrocista"
+          [disabled]="flag == 3"
+          [(ngModel)]="data.datumrocista"
+          required
+        />
+        <mat-datepicker-toggle matSuffix [for]="creationDate"></mat-datepicker-toggle>
+        <mat-datepicker #creationDate></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field>
+        <input
+          matInput
+          placeholder="Sudnica"
+          name="sudnica"
+          [disabled]="flag == 3"
+          [(ngModel)]="data.sudnica"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field>
+        <mat-select
+          [compareWith]="compare"
+          placeholder="Ucesnik"
+          name="ucesnik"
+          [disabled]="flag == 3"
+          [(ngModel)]="data.ucesnik"
+          required
+        >
+          <mat-option *ngFor="let ucesnik of ucesnici" [value]="ucesnik">{{
+            ucesnik.ime
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </form>
+
+  <div class="mat-dialog-actions">
+    <button
+      matButton
+      *ngIf="flag == 1"
+      type="submit"
+      mat-dialog-close="1"
+      [disabled]="!formControl.valid"
+      (click)="add()"
+    >
+      Save
+    </button>
+    <button
+      matButton
+      *ngIf="flag == 2"
+      type="submit"
+      mat-dialog-close="1"
+      [disabled]="!formControl.valid"
+      (click)="update()"
+    >
+      Update
+    </button>
+    <button matButton *ngIf="flag == 3" mat-dialog-close="1" (click)="delete()">Delete</button>
+    <button matButton (click)="cancel()">Cancel</button>
+  </div>
+</div>

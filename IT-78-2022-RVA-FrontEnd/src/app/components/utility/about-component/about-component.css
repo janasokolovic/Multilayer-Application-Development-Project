@@ -1,0 +1,89 @@
+.about-container {
+  max-width: 800px;
+  margin: 60px auto; 
+  padding: 35px;
+  border-radius: 14px;
+  background-color: #b0c8e0; 
+  border: 3px solid #697a9f; 
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  font-family: "Segoe UI", sans-serif;
+  color: #2e3b4e;
+}
+
+.about-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #1f2f57;
+}
+
+.about-intro {
+  font-size: 17px;
+  margin-bottom: 35px;
+  line-height: 1.7;
+  text-align: left;
+  font-weight: bold;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  justify-content: center;
+}
+
+.feature-box {
+  display: flex;
+  flex-direction: row; 
+  align-items: flex-start; 
+  gap: 12px;
+  background: #ffffff;
+  padding: 18px;
+  background: #ebf2f3; 
+  border-radius: 10px;
+  border: 1px solid #bcd4f0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.feature-box mat-icon {
+  font-size: 30px;
+  color: #2a3d66;
+  flex-shrink: 0; 
+}
+
+.feature-box h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #2a3d66;
+  text-align: left;
+}
+
+.feature-box p {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  color: #4c5b73;
+  text-align: left;
+}
+
+.about-footer {
+  margin-top: 40px;
+  text-align: center; 
+  font-size: 15px;
+  color: #2a3d66;
+  font-weight: 500;
+}
+
+.about-footer mat-icon {
+  vertical-align: middle;
+  margin-right: 6px;
+  color: #2a3d66;
+}

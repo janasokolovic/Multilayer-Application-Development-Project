@@ -1,0 +1,107 @@
+<div class="container">
+  <h3 mat-dialog-title *ngIf="flag == 1">Adding predmet</h3>
+  <h3 mat-dialog-title *ngIf="flag == 2">Updating predmet: {{ data.brojpr }}</h3>
+  <h3 mat-dialog-title *ngIf="flag == 3">Deleting predmet: {{ data.brojpr }}</h3>
+
+  <form class="mat-dialog-content" #formControl="ngForm">
+
+      <div class="form">
+      <mat-form-field>
+        <input
+          matInput
+          placeholder="Broj Predmeta"
+          name="brojpr"
+          [disabled]="flag == 3"
+          [(ngModel)]="data.brojpr"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field>
+        <input
+          matInput
+          placeholder="Opis"
+          name="opis"
+          [disabled]="flag == 3"
+          [(ngModel)]="data.opis"
+          required
+        />
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field>
+        <input
+          matInput
+          [matDatepicker]="creationDate"
+          placeholder="Datum pocetka"
+          name="datum_pocetka"
+          [disabled]="flag == 3"
+          [(ngModel)]="data.datum_pocetka"
+          required
+        />
+        <mat-datepicker-toggle matSuffix [for]="creationDate"></mat-datepicker-toggle>
+        <mat-datepicker #creationDate></mat-datepicker>
+      </mat-form-field>
+    </div>
+    <div class="form">
+      <mat-form-field>
+        <mat-select
+          matInput
+          placeholder="Aktivan"
+          name="aktivan"
+          [disabled]="flag == 3"
+          [(ngModel)]="data.aktivan"
+          required
+        >
+          <mat-option [value]="true"> Da </mat-option>
+          <mat-option [value]="false"> Ne </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field>
+        <mat-select
+          [compareWith]="compare"
+          placeholder="Sud"
+          name="sud"
+          [disabled]="flag == 3"
+          [(ngModel)]="data.sud"
+          required
+        >
+          <mat-option *ngFor="let sud of sudovi" [value]="sud">{{
+            sud.naziv
+          }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </form>
+
+  <div class="mat-dialog-actions">
+    <button
+      matButton
+      *ngIf="flag == 1"
+      type="submit"
+      mat-dialog-close="1"
+      [disabled]="!formControl.valid"
+      (click)="add()"
+    >
+      Save
+    </button>
+    <button
+      matButton
+      *ngIf="flag == 2"
+      type="submit"
+      mat-dialog-close="1"
+      [disabled]="!formControl.valid"
+      (click)="update()"
+    >
+      Update
+    </button>
+    <button matButton *ngIf="flag == 3" mat-dialog-close="1" (click)="delete()">Delete</button>
+    <button matButton (click)="cancel()">Cancel</button>
+  </div>
+</div>
